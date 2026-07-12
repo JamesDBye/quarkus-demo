@@ -9,6 +9,13 @@ Quarkus
 ./mvnw quarkus:dev
 Listening on :8080
 
+/* paste following into a broswer to see if quarkus is running
+
+http://localhost:8080/hello
+http://localhost:8080/WindmillService
+http://localhost:8080/windmill
+
+*/
 
 Terminal 2
 -----------
