@@ -34,19 +34,58 @@ public class WindmillService {
 
             stmt.execute();
 
-            try (ResultSet rs =
-                     (ResultSet) stmt.getObject(1)) {
+            try (ResultSet rs = (ResultSet) stmt.getObject(1)) {
 
                 while (rs.next()) {
-                                    var startDate = rs.getDate("START_DATE");
-                                    var endDate = rs.getDate("END_DATE");
-                                    results.add(
-                                                new ProjectWindow(
-                                                    rs.getString("PROJECT_CODE"),
-                                                    startDate == null ? null : startDate.toLocalDate(),
-                                                    endDate == null ? null : endDate.toLocalDate()
-                                                )
-                                            );
+
+                    var startDate = rs.getDate("START_DATE");
+                    var endDate = rs.getDate("END_DATE");
+
+                    results.add(
+                        new ProjectWindow(
+                            rs.getString("PROJECT_CODE"),
+                            startDate == null ? null : startDate.toLocalDate(),
+                            endDate == null ? null : endDate.toLocalDate()
+                        )
+                    );
+                }
+            }
+        }
+
+        return results;
+    }
+
+    public List<ProjectTasks> getProjectTasks(String projectCode) throws Exception {
+
+        List<ProjectTasks> results = new ArrayList<>();
+
+        try (
+            var conn = dataSource.getConnection();
+            var stmt = conn.prepareCall(
+                "{ call Windmill.GetProjectTasks(?, ?) }"
+            )
+        ) {
+
+            stmt.setString(1, projectCode);
+
+            stmt.registerOutParameter(
+                2,
+                OracleTypes.CURSOR
+            );
+
+            stmt.execute();
+
+            try (ResultSet rs = (ResultSet) stmt.getObject(2)) {
+
+                while (rs.next()) {
+
+                    results.add(
+                        new ProjectTasks(
+                            rs.getInt("TASK_ID"),
+                            rs.getString("TASK_DESC"),
+                            "Y".equals(rs.getString("TASK_COMPLETED"))
+                        )
+                    );
                 }
             }
         }
@@ -72,4 +111,3 @@ public class WindmillService {
         }
     }
 }
-

@@ -3,10 +3,11 @@ package org.acme;
 import java.util.List;
 
 import jakarta.inject.Inject;
-import jakarta.ws.rs.GET;
-import jakarta.ws.rs.Path;
-import jakarta.ws.rs.POST;
 import jakarta.ws.rs.Consumes;
+import jakarta.ws.rs.GET;
+import jakarta.ws.rs.POST;
+import jakarta.ws.rs.Path;
+import jakarta.ws.rs.PathParam;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 
@@ -23,11 +24,19 @@ public class WindmillResource {
         return service.getProjectWindows();
     }
 
+@GET
+@Path("/projects/{projectCode}/tasks")
+public List<ProjectTasks> getProjectTasks(
+        @PathParam("projectCode") String projectCode)
+        throws Exception {
+
+        return service.getProjectTasks(projectCode);
+    }
+
     @POST
-    @Path("/batch-status")
+    @Path("/projects/status")
     @Consumes(MediaType.APPLICATION_JSON)
-    public Response updateBatchStatus(
-            UpdateBatchStatusRequest request)
+    public Response updateBatchStatus(UpdateBatchStatusRequest request)
             throws Exception {
 
         service.updateBatchStatus(
