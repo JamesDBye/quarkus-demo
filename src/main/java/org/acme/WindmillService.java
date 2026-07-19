@@ -110,4 +110,19 @@ public class WindmillService {
             stmt.execute();
         }
     }
+
+    public void addEligiblePortfolios(String projectCode) throws Exception {
+
+        try (
+            var conn = dataSource.getConnection();
+            var stmt = conn.prepareCall(
+                "{ call Windmill.AddEligibleportfolios(?) }"
+            )
+        ) {
+
+            stmt.setString(1, projectCode);
+
+            stmt.execute();
+        }
+    }
 }

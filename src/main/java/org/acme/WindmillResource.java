@@ -24,11 +24,11 @@ public class WindmillResource {
         return service.getProjectWindows();
     }
 
-@GET
-@Path("/projects/{projectCode}/tasks")
-public List<ProjectTasks> getProjectTasks(
-        @PathParam("projectCode") String projectCode)
-        throws Exception {
+    @GET
+    @Path("/projects/{projectCode}/tasks")
+    public List<ProjectTasks> getProjectTasks(
+            @PathParam("projectCode") String projectCode)
+            throws Exception {
 
         return service.getProjectTasks(projectCode);
     }
@@ -44,5 +44,16 @@ public List<ProjectTasks> getProjectTasks(
             request.status());
 
         return Response.noContent().build();
+    }
+
+    @POST
+    @Path("/projects/{projectCode}/eligible-portfolios")
+    public Response addEligiblePortfolios(
+            @PathParam("projectCode") String projectCode)
+            throws Exception {
+
+        service.addEligiblePortfolios(projectCode);
+
+    return Response.noContent().build();
     }
 }
