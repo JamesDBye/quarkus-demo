@@ -125,4 +125,44 @@ public class WindmillService {
             stmt.execute();
         }
     }
+
+    public List<EligiblePortfolioReview> reviewEligiblePortfolios(String projectCode) throws Exception {
+
+        List<EligiblePortfolioReview> results = new ArrayList<>();
+
+        try (
+            var conn = dataSource.getConnection();
+            var stmt = conn.prepareCall(
+                "{ call Windmill.reviewEligiblePortfolios(?, ?) }"
+            )
+        ) {
+
+            stmt.setString(1, projectCode);
+
+            stmt.registerOutParameter(
+                2,
+                OracleTypes.CURSOR
+            );
+
+            stmt.execute();
+
+            try (ResultSet rs = (ResultSet) stmt.getObject(2)) {
+
+                while (rs.next()) {
+
+                    results.add(
+                        new EligiblePortfolioReview(
+                            rs.getString("PRODUCT_TYPE"),
+                            rs.getInt("PORTFOLIOS_ADDED"),
+                            rs.getLong("TOTAL_ELECTED_AMOUNT")
+                        )
+                    );
+                }
+            }
+        }
+
+        return results;
+    }
+
+
 }

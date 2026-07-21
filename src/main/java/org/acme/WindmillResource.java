@@ -33,6 +33,15 @@ public class WindmillResource {
         return service.getProjectTasks(projectCode);
     }
 
+    @GET
+    @Path("/projects/{projectCode}/eligible-portfolios/review")
+    public List<EligiblePortfolioReview> reviewEligiblePortfolios(
+            @PathParam("projectCode") String projectCode)
+            throws Exception {
+
+        return service.reviewEligiblePortfolios(projectCode);
+    }
+
     @POST
     @Path("/projects/status")
     @Consumes(MediaType.APPLICATION_JSON)
